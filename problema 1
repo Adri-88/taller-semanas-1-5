@@ -1,0 +1,43 @@
+mayor_calificacion = -1
+menor_calificacion = 6
+nombre_mayor = ""
+nombre_menor = ""
+suma_calificaciones = 0
+
+for i in range(5):
+    print(f"\nEstudiante {i+1}")
+
+    nombre = input("Nombre: ")
+
+    # Validar edad
+    while True:
+        edad = int(input("Edad: "))
+        if 5 <= edad <= 100:
+            break
+        else:
+            print("Edad inválida. Debe estar entre 5 y 100.")
+
+    # Validar calificación
+    while True:
+        calificacion = float(input("Calificación: "))
+        if 0 <= calificacion <= 5:
+            break
+        else:
+            print("Calificación inválida. Debe estar entre 0 y 5.")
+
+    suma_calificaciones += calificacion
+
+    if calificacion > mayor_calificacion:
+        mayor_calificacion = calificacion
+        nombre_mayor = nombre
+
+    if calificacion < menor_calificacion:
+        menor_calificacion = calificacion
+        nombre_menor = nombre
+
+promedio = suma_calificaciones / 5
+
+print("\nResultados:")
+print("Mayor calificación:", nombre_mayor, "-", mayor_calificacion)
+print("Menor calificación:", nombre_menor, "-", menor_calificacion)
+print("Promedio:", promedio)

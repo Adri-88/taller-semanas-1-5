@@ -1,0 +1,33 @@
+saldo = 1000
+
+while True:
+    print("\n--- CAJERO AUTOMÁTICO ---")
+    print("1. Ver saldo")
+    print("2. Depositar dinero")
+    print("3. Retirar dinero")
+    print("4. Salir")
+
+    opcion = int(input("Seleccione una opción: "))
+
+    if opcion == 1:
+        print("Su saldo actual es:", saldo)
+
+    elif opcion == 2:
+        deposito = float(input("Ingrese el monto a depositar: "))
+        saldo = saldo + deposito
+        print("Depósito realizado. Nuevo saldo:", saldo)
+
+    elif opcion == 3:
+        retiro = float(input("Ingrese el monto a retirar: "))
+        if retiro <= saldo:
+            saldo = saldo - retiro
+            print("Retiro realizado. Nuevo saldo:", saldo)
+        else:
+            print("Saldo insuficiente.")
+
+    elif opcion == 4:
+        print("Gracias por usar el cajero automático.")
+        break
+
+    else:
+        print("Opción inválida. Intente nuevamente.")

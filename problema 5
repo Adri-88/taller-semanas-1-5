@@ -1,0 +1,40 @@
+contador = 0
+suma = 0
+mayor = None
+menor = None
+pares = 0
+impares = 0
+
+while True:
+    num = int(input("Ingrese un número (0 para terminar): "))
+
+    if num == 0:
+        break
+
+    contador += 1
+    suma += num
+
+    if mayor is None or num > mayor:
+        mayor = num
+
+    if menor is None or num < menor:
+        menor = num
+
+    if num % 2 == 0:
+        pares += 1
+    else:
+        impares += 1
+
+if contador > 0:
+    promedio = suma / contador
+else:
+    promedio = 0
+
+print("\nResultados:")
+print("Cantidad total de números:", contador)
+print("Suma de todos:", suma)
+print("Promedio:", promedio)
+print("Número mayor:", mayor)
+print("Número menor:", menor)
+print("Cantidad de números pares:", pares)
+print("Cantidad de números impares:", impares)
